@@ -4,6 +4,7 @@ numpy
 pymongo[srv]
 certifi
 pymongo
+scikit-learn
 
 
 #-e .
