@@ -5,6 +5,8 @@ pymongo[srv]
 certifi
 pymongo
 scikit-learn
+dill
+pyaml
 
 
 #-e .
