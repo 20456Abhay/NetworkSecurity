@@ -88,16 +88,16 @@ class DataTransformation:
             # Save numpy array data
             save_numpy_array_data(self.data_transformation_config.transformed_train_file_path, array = train_arr,)
             save_numpy_array_data(self.data_transformation_config.transformed_test_file_path, array = test_arr,)
-            save_numpy_array_data(self.data_transformation_config.transformed_object_file_path, array = preprocessor_object,)
+            save_object(self.data_transformation_config.transformed_object_file_path, preprocessor_object)
 
             # Preparing artifacts
-            data_validation_artifact = DataTransformationArtifacts(
+            data_transformation_artifact = DataTransformationArtifacts(
                 transformed_object_file_path = self.data_transformation_config.transformed_object_file_path,
                 transformed_train_file_path = self.data_transformation_config.transformed_train_file_path,
                 transformed_test_file_path = self.data_transformation_config.transformed_test_file_path
                 )
 
-            return data_validation_artifact
+            return data_transformation_artifact
         
         except Exception as e:
             raise NetworkSecurityException(e, sys)

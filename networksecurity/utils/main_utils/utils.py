@@ -5,6 +5,8 @@ import dill
 import pickle
 from networksecurity.exception.exception import NetworkSecurityException
 from networksecurity.logging.logger import logging
+from sklearn.model_selection import GridSearchCV
+from sklearn.metrics import r2_score
 
 def read_yaml_file(file_path: str) -> dict:
     try:

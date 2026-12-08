@@ -5,7 +5,7 @@ pymongo[srv]
 certifi
 pymongo
 scikit-learn
-
+mlflow
 pyaml
 
 
