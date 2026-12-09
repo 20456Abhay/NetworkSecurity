@@ -17,7 +17,7 @@ class DataValidationArtifact:
     drift_report_file_path: str
 
 @dataclass
-class DataTransformationArtifacts:
+class DataTransformationArtifact:
     transformed_object_file_path: str
     transformed_train_file_path: str
     transformed_test_file_path: str
@@ -29,7 +29,7 @@ class ClassificationMetricsArtifacts:
     recall_score: float
 
 @dataclass
-class ModelTrainerArtifacts:
+class ModelTrainerArtifact:
     trained_model_file_path: str
     train_metric_artifact: ClassificationMetricsArtifacts
     test_metric_artifact: ClassificationMetricsArtifacts

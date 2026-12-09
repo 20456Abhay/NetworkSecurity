@@ -8,7 +8,7 @@ from networksecurity.constant.training_pipeline import TARGET_COLUMN
 from networksecurity.constant.training_pipeline import DATA_TRANSFORMATION_IMPUTER_PARAMS
 
 from networksecurity.entity.artifact_entity import(
-    DataTransformationArtifacts,
+    DataTransformationArtifact,
     DataValidationArtifact
 )
 
@@ -60,7 +60,7 @@ class DataTransformation:
             raise NetworkSecurityException(e, sys)
 
         
-    def initiate_data_transformation(self) -> DataTransformationArtifacts:
+    def initiate_data_transformation(self) -> DataTransformationArtifact:
         logging.info("Entered initiate_data_transformation method of DataTransformation class")
         try:
             logging.info("Starting data transformation")
@@ -90,8 +90,11 @@ class DataTransformation:
             save_numpy_array_data(self.data_transformation_config.transformed_test_file_path, array = test_arr,)
             save_object(self.data_transformation_config.transformed_object_file_path, preprocessor_object)
 
+            save_object("final_model/preprocessor.pkl", preprocessor_object)
+
+
             # Preparing artifacts
-            data_transformation_artifact = DataTransformationArtifacts(
+            data_transformation_artifact = DataTransformationArtifact(
                 transformed_object_file_path = self.data_transformation_config.transformed_object_file_path,
                 transformed_train_file_path = self.data_transformation_config.transformed_train_file_path,
                 transformed_test_file_path = self.data_transformation_config.transformed_test_file_path

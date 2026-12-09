@@ -7,7 +7,7 @@ import mlflow.sklearn
 from networksecurity.exception.exception import NetworkSecurityException
 from networksecurity.logging.logger import logging
 
-from networksecurity.entity.artifact_entity import DataTransformationArtifacts, ModelTrainerArtifacts
+from networksecurity.entity.artifact_entity import DataTransformationArtifact, ModelTrainerArtifact
 from networksecurity.entity.config_entity import ModelTrainerConfig
 
 from networksecurity.utils.ml_utils.model.estimator import NetworkModel
@@ -27,7 +27,7 @@ from sklearn.ensemble import (
 
 class ModelTrainer:
     def __init__(self, model_trainer_config: ModelTrainerConfig,
-                 data_transformation_artifact: DataTransformationArtifacts):
+                 data_transformation_artifact: DataTransformationArtifact):
         try:
             self.model_trainer_config = model_trainer_config
             self.data_transformation_artifact = data_transformation_artifact
@@ -115,10 +115,9 @@ class ModelTrainer:
             save_object(self.model_trainer_config.trained_model_file_path, obj=network_model)
 
             # Model pusher
-            os.makedirs("final_model", exist_ok=True)
             save_object("final_model/model.pkl", best_model)
 
-            model_trainer_artifact = ModelTrainerArtifacts(
+            model_trainer_artifact = ModelTrainerArtifact(
                 trained_model_file_path=self.model_trainer_config.trained_model_file_path,
                 train_metric_artifact=classification_train_metric,
                 test_metric_artifact=classification_test_metric,
@@ -128,7 +127,7 @@ class ModelTrainer:
         except Exception as e:
             raise NetworkSecurityException(e, sys)
 
-    def initiate_model_trainer(self) -> ModelTrainerArtifacts:
+    def initiate_model_trainer(self) -> ModelTrainerArtifact:
         try:
             train_file_path = self.data_transformation_artifact.transformed_train_file_path
             test_file_path = self.data_transformation_artifact.transformed_test_file_path
