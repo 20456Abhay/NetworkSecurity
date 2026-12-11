@@ -10,5 +10,6 @@ pyaml
 fastapi
 uvicorn
 jinja2
+dill
 
 #-e .
